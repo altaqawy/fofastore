@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+.fofa-serif { font-family: 'Playfair Display', Georgia, serif; }
+.fofa-brand { font-family: 'Playfair Display', Georgia, serif !important; }
+.fofa-root { font-family: 'DM Sans', Arial, sans-serif; min-height: 100vh; }
+.fofa-root[dir="rtl"] { font-family: 'Alexandria', sans-serif; }
+.fofa-root[dir="rtl"] .fofa-serif:not(.fofa-brand) {
+  font-family: 'Alexandria', sans-serif;
+  letter-spacing: 0 !important;
+  line-height: 1.28;
+  font-weight: 600;
+}
+.fofa-marquee { animation: fofa-move 28s linear infinite; }
+@keyframes fofa-move { to { transform: translateX(-50%); } }
+@keyframes fofa-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fofa-image-in {
+  from { opacity: 0; transform: scale(1.075); }
+  to { opacity: 1; transform: scale(1); }
+}
+.fofa-up { animation: fofa-up .8s cubic-bezier(.2,.7,.2,1) both; }
+.fofa-delay { animation-delay: .16s; }
+.fofa-img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.fofa-hero-image { animation: fofa-image-in 1.25s cubic-bezier(.2,.7,.2,1) both; }
+.fofa-card:hover .fofa-img { transform: scale(1.055); }
+.fofa-overlay { animation: fofa-up .22s ease-out both; }
+.fofa-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.fofa-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.fofa-root button, .fofa-root a, .fofa-root select, .fofa-root input { -webkit-tap-highlight-color: transparent; }
+.fofa-root button:focus-visible, .fofa-root a:focus-visible, .fofa-root input:focus-visible, .fofa-root select:focus-visible {
+  outline: 2px solid #6f3440;
+  outline-offset: 3px;
+}
+.fofa-root img { display: block; }
+.fofa-root button { transition-property: color, background-color, border-color, opacity, transform, box-shadow; transition-duration: .25s; }
+.fofa-root button:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) {
+  .fofa-marquee, .fofa-up, .fofa-img, .fofa-hero-image, .fofa-reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
